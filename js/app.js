@@ -2342,17 +2342,13 @@
       return new Intl.DateTimeFormat('es-AR', { month: 'long' }).format(new Date(y, mo - 1, 1));
     };
     const isCurMonth = mk === curMonth();
-    const todayDay = new Date().getDate();
-    // Comparaciones contra el MISMO DÍA del mes anterior (no contra el mes
-    // anterior completo) mientras el mes elegido está en curso: el 19 de
-    // octubre se compara con lo que había al 19 de septiembre.
-    const upToToday = (dateStr) => !isCurMonth || Number(dateStr.slice(8, 10)) <= todayDay;
 
     // Gastos por categoría — por fecha real de carga, no por el mes de
-    // vencimiento (ver comentario al principio de la función). El % es
-    // sobre el TOTAL del mes, el mismo que muestra Categorías.
+    // vencimiento (ver comentario al principio de la función). Incluye lo
+    // programado del mes que todavía no llegó (cuotas, fijos), igual que
+    // Categorías: el total y los % coinciden con los de esa pantalla.
     const byCat = new Map();
-    for (const t of inMonthCal.filter((x) => x.type === 'gasto' && upToToday(x.date))) {
+    for (const t of inMonthCal.filter((x) => x.type === 'gasto')) {
       const v = txDispAmount(t);
       if (v == null) continue;
       const topId = topCategoryOf(t.categoryId);
